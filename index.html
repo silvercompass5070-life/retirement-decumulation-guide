@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100세 시대 스마트 인출 전략 | 노후나침반</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+:root{--bk:#111;--yw:#c8f000;--yw2:#a8d000;--ywp:#f0ffc0;--gm:#666;--gl:#f4f4f4;--wh:#fff;--rd:#e53e3e;--gn:#2f855a;--or:#dd6b20;--r:12px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans KR',sans-serif;background:#0d0d0d;color:#fff;}
+.hd{background:linear-gradient(135deg,#000 0%,#1a1a00 60%,#222 100%);padding:28px 18px 22px;text-align:center;overflow:hidden;position:relative;border-bottom:2px solid var(--yw);}
+.hd::before{content:'';position:absolute;top:-40px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(200,240,0,.05);}
+.hbg{display:inline-block;background:var(--yw);color:var(--bk);font-size:10px;font-weight:900;letter-spacing:1.5px;padding:3px 12px;border-radius:20px;margin-bottom:10px;}
+.hd h1{font-size:clamp(17px,4.5vw,24px);font-weight:900;color:#fff;line-height:1.4;margin-bottom:6px;}
+.hd h1 em{color:var(--yw);font-style:normal;}
+.hd p{color:rgba(255,255,255,.45);font-size:11px;}
+.tw{background:#000;border-bottom:2px solid #222;position:sticky;top:0;z-index:100;}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;max-width:760px;margin:0 auto;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;padding:11px 13px 9px;font-size:11px;font-weight:700;color:#555;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;text-align:center;}
+.tab.on{color:var(--yw);border-bottom-color:var(--yw);}
+.tab .ti{font-size:14px;display:block;margin-bottom:2px;}
+.pn{display:none;max-width:760px;margin:0 auto;padding:16px 13px 70px;}
+.pn.on{display:block;animation:fi .22s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.cd{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:var(--r);padding:17px 15px;margin-bottom:13px;}
+.cd.yw{border-color:var(--yw);}
+.ct{font-size:13px;font-weight:900;color:#fff;margin-bottom:13px;border-left:4px solid var(--yw);padding-left:9px;line-height:1.4;}
+.k3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.kn{background:#000;border:1px solid #333;border-radius:9px;padding:13px 7px;text-align:center;}
+.kn.yw{border-color:var(--yw);}
+.kv{font-size:18px;font-weight:900;color:var(--yw);line-height:1.1;}
+.kl{font-size:10px;color:#888;margin-top:4px;line-height:1.4;}
+/* BUCKET */
+.bucket-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.bucket{border-radius:9px;padding:14px;border:2px solid #333;}
+.bucket.b1{background:#1a2a00;border-color:var(--yw);}
+.bucket.b2{background:#001a2a;border-color:#4a9edd;}
+.bucket.b3{background:#1a001a;border-color:#dd4add;}
+.bucket.b4{background:#2a1a00;border-color:#dd8a00;}
+.b-pct{font-size:32px;font-weight:900;}
+.b1 .b-pct{color:var(--yw);}
+.b2 .b-pct{color:#4a9edd;}
+.b3 .b-pct{color:#dd4add;}
+.b4 .b-pct{color:#dd8a00;}
+.b-title{font-size:12px;font-weight:900;margin:4px 0;}
+.b-desc{font-size:10px;color:#888;line-height:1.4;}
+/* COMPARE */
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.cmpbox{border-radius:9px;padding:13px;}
+.cmpbox.bad{background:#2a1a1a;border:2px solid #5a2a2a;}
+.cmpbox.good{background:#1a2a00;border:2px solid var(--yw);}
+.cmpbox .cv{font-size:20px;font-weight:900;margin-bottom:4px;}
+.cmpbox.bad .cv{color:var(--rd);}
+.cmpbox.good .cv{color:var(--yw);}
+.cmpbox .ct2{font-size:11px;font-weight:700;margin-bottom:4px;color:#ccc;}
+.cmpbox .cd2{font-size:10px;color:#888;line-height:1.4;}
+/* PIPELINE */
+.pipe{display:flex;flex-direction:column;gap:0;}
+.pstep{display:flex;align-items:stretch;gap:10px;}
+.pcircle-wrap{width:32px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.pcircle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;}
+.pline{flex:1;width:2px;background:#333;margin:0 auto;}
+.pbody{flex:1;padding:10px 12px;border-radius:9px;margin-bottom:10px;}
+.pstep:nth-child(1) .pcircle{background:var(--yw);color:var(--bk);}
+.pstep:nth-child(1) .pbody{background:#1a2a00;border:1px solid var(--yw);}
+.pstep:nth-child(2) .pcircle{background:#2a2a00;color:var(--yw);border:2px solid var(--yw);}
+.pstep:nth-child(2) .pbody{background:#1a1a00;border:1px solid #444;}
+.pstep:nth-child(3) .pcircle{background:#2a2a2a;color:#888;border:2px solid #444;}
+.pstep:nth-child(3) .pbody{background:#1a1a1a;border:1px solid #333;}
+.ptitle{font-size:12px;font-weight:900;margin-bottom:3px;}
+.pstep:nth-child(1) .ptitle{color:var(--yw);}
+.pstep:nth-child(2) .ptitle{color:#ccc;}
+.pstep:nth-child(3) .ptitle{color:#888;}
+.ptax{font-size:12px;font-weight:900;float:right;}
+.pstep:nth-child(1) .ptax{color:var(--yw);}
+.pstep:nth-child(2) .ptax{color:#aaa;}
+.pstep:nth-child(3) .ptax{color:#666;}
+.pdesc{font-size:10px;color:#888;line-height:1.4;margin-top:3px;}
+/* CALC */
+.cr{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.cl{font-size:12px;font-weight:700;color:#ccc;min-width:90px;}
+.ci{flex:1;padding:9px 12px;border:1px solid #333;border-radius:7px;font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s;background:#2a2a2a;color:#fff;}
+.ci:focus{border-color:var(--yw);}
+.cu{font-size:11px;color:#888;min-width:28px;}
+.cbtn{width:100%;padding:12px;background:var(--yw);color:var(--bk);border:none;border-radius:9px;font-size:14px;font-weight:900;font-family:'Noto Sans KR',sans-serif;cursor:pointer;transition:all .2s;margin-top:3px;}
+.cbtn:hover{background:var(--yw2);transform:translateY(-1px);}
+.crs{background:#1a2a00;border:1px solid var(--yw);border-radius:9px;padding:13px;margin-top:11px;display:none;}
+.crs.on{display:block;}
+.rr{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.rr:last-child{margin-bottom:0;}
+.rl{font-size:11px;color:#888;}
+.rv{font-size:12px;font-weight:700;color:var(--yw);}
+.rdv{border:none;border-top:1px dashed #333;margin:7px 0;}
+.vrd{margin-top:9px;padding:9px 11px;border-radius:7px;font-size:12px;font-weight:700;line-height:1.5;text-align:center;}
+.vs{background:#1a3a20;color:#7fdf7f;border:1px solid #2a5a30;}
+.vw{background:#3a2a00;color:var(--yw);border:1px solid #5a4a00;}
+.vd{background:#3a1a1a;color:#f1948a;border:1px solid #5a2a2a;}
+/* TABLE */
+.tb{width:100%;border-collapse:collapse;font-size:11px;}
+.tb th{background:#000;color:var(--yw);padding:8px 9px;text-align:left;font-weight:700;border-bottom:1px solid #333;}
+.tb td{padding:8px 9px;border-bottom:1px solid #222;color:#ccc;}
+.tb .bad{color:#f1948a;font-weight:700;}
+.tb .good{color:#7fdf7f;font-weight:700;}
+.tb .warn{color:var(--yw);font-weight:700;}
+/* CHECKLIST */
+.ck{display:flex;flex-direction:column;gap:7px;}
+.ci2{display:flex;gap:9px;align-items:flex-start;padding:12px 13px;background:#1a1a1a;border-radius:9px;border:1px solid #333;cursor:pointer;transition:all .2s;}
+.ci2.on{background:#1a2a00;border-color:var(--yw);}
+.cb2{width:20px;height:20px;border:2px solid #444;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:1px;transition:all .2s;}
+.ci2.on .cb2{background:var(--yw);border-color:var(--yw);color:var(--bk);}
+.cx{font-size:12px;line-height:1.5;flex:1;color:#aaa;}
+.ci2.on .cx{font-weight:700;color:#fff;}
+.pr{font-size:9px;font-weight:900;padding:2px 5px;border-radius:4px;flex-shrink:0;margin-top:2px;white-space:nowrap;}
+.pr-r{background:#3a1a1a;color:#f1948a;}
+.pr-o{background:#3a2a00;color:var(--yw);}
+.pr-y{background:#2a2a00;color:#aaa;}
+.sc{text-align:center;padding:15px;background:#000;border:1px solid var(--yw);border-radius:11px;margin-top:11px;display:none;}
+.sn{font-size:36px;font-weight:900;color:var(--yw);}
+.sl{font-size:11px;color:#888;margin-top:3px;}
+.al{display:flex;flex-direction:column;gap:7px;}
+.ai{display:flex;gap:9px;align-items:flex-start;padding:13px;background:#1a1a1a;border-radius:9px;border:1px solid #333;cursor:pointer;transition:all .2s;}
+.ai.on{background:#1a2a00;border-color:var(--yw);}
+.ac{width:21px;height:21px;border:2px solid #444;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;transition:all .2s;margin-top:1px;}
+.ai.on .ac{background:var(--yw);border-color:var(--yw);color:var(--bk);}
+.at{font-size:12px;line-height:1.6;color:#aaa;}
+.ai.on .at{font-weight:700;color:#fff;}
+.ba{display:block;text-align:center;background:var(--yw);color:var(--bk);padding:15px;border-radius:11px;font-size:13px;font-weight:900;text-decoration:none;margin-top:18px;transition:all .2s;}
+.ba:hover{background:var(--yw2);transform:translateY(-2px);}
+.wb{background:#2a2000;border:1px solid #554000;border-radius:9px;padding:11px;font-size:11px;color:var(--yw);line-height:1.6;margin-top:10px;}
+.rb{background:#2a1010;border:1px solid #552020;border-radius:9px;padding:11px;font-size:11px;color:#f1948a;line-height:1.6;margin-top:10px;}
+.gb{background:#102a10;border:1px solid #205520;border-radius:9px;padding:11px;font-size:11px;color:#7fdf7f;line-height:1.6;margin-top:10px;}
+/* INFLATION BAR */
+.inf-bar{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.inf-row{display:flex;align-items:center;gap:10px;}
+.inf-label{font-size:11px;color:#888;min-width:60px;}
+.inf-track{flex:1;height:18px;background:#222;border-radius:9px;overflow:hidden;}
+.inf-fill{height:100%;border-radius:9px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:10px;font-weight:700;color:var(--bk);}
+/* FILTER */
+.filter-list{display:flex;flex-direction:column;gap:8px;}
+.fitem{display:flex;gap:10px;align-items:flex-start;padding:12px;background:#2a1a1a;border-radius:9px;border-left:4px solid #f1948a;}
+.ficon{font-size:16px;flex-shrink:0;margin-top:1px;}
+.ftitle{font-size:12px;font-weight:900;color:#f1948a;margin-bottom:3px;}
+.fdesc{font-size:11px;color:#888;line-height:1.5;}
+@media(max-width:400px){.k3{grid-template-columns:1fr;}.bucket-grid{grid-template-columns:1fr;}.cmp2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="hbg">노후나침반 | 100세 시대 인출 전략</div>
+  <h1>은퇴 자산 <em>스마트 인출</em> 전략<br>지키며 나눠 쓰는 돈의 기술</h1>
+  <p>적립(Accumulation) → 인출(Decumulation) | 4통장·4%룰·60/40 완전 정복</p>
+</div>
+<div class="tw">
+  <div class="tabs">
+    <div class="tab on" onclick="go(0)"><span class="ti">📊</span>패러다임</div>
+    <div class="tab" onclick="go(1)"><span class="ti">🛡️</span>리스크방어</div>
+    <div class="tab" onclick="go(2)"><span class="ti">🪣</span>4통장전략</div>
+    <div class="tab" onclick="go(3)"><span class="ti">🧮</span>계산기</div>
+    <div class="tab" onclick="go(4)"><span class="ti">📈</span>포트폴리오</div>
+    <div class="tab" onclick="go(5)"><span class="ti">✅</span>실천체크</div>
+  </div>
+</div>
+
+<!-- 탭0: 패러다임 -->
+<div class="pn on" id="p0">
+  <div class="cd yw">
+    <div class="ct">🔄 100세 시대, 자산관리 패러다임의 전환</div>
+    <div class="cmp2">
+      <div class="cmpbox bad"><div class="ct2">과거 (적립기)</div><div class="cv">Accumulation</div><div class="cd2">최대한 많이 모으는 것이 목표. 자산 크기 증대에 집중.</div></div>
+      <div class="cmpbox good"><div class="ct2">현재 (인출기)</div><div class="cv">Decumulation</div><div class="cd2">오래, 품위 있게 쓰는 것이 목표. 자산의 수명 관리.</div></div>
+    </div>
+    <div class="k3" style="margin-top:10px;">
+      <div class="kn yw"><div class="kv">83.5세</div><div class="kl">대한민국 기대수명</div></div>
+      <div class="kn yw"><div class="kv">90세↑</div><div class="kl">70세 이상 기대여명</div></div>
+      <div class="kn yw"><div class="kv">30~40년</div><div class="kl">은퇴 후 버텨야 할 기간</div></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">⚠️ 낡은 공식 '100-나이 법칙'의 위험성</div>
+    <div style="background:#000;border:1px solid #555;border-radius:9px;padding:14px;margin-bottom:12px;text-align:center;">
+      <div style="font-size:11px;color:#888;text-decoration:line-through;margin-bottom:4px;">100 - 나이 법칙 = 1990년대 고금리 시대의 유물</div>
+      <div style="font-size:36px;font-weight:900;color:#f1948a;">40%</div>
+      <div style="font-size:12px;color:#f1948a;margin-top:4px;">주식 비중 35% 유지 시 85세 이전 자산 고갈 확률</div>
+    </div>
+    <div class="rb">🚨 지나친 안전 지향이 오히려 노후를 더 위험하게 만듭니다. 수익률보다 회복 탄력성이 핵심입니다.</div>
+  </div>
+  <div class="cd">
+    <div class="ct">📉 인플레이션 — 1억 원이 20년 후 5,500만 원이 된다</div>
+    <div class="inf-bar">
+      <div class="inf-row">
+        <span class="inf-label">지금 (현재)</span>
+        <div class="inf-track"><div class="inf-fill" style="width:100%;background:var(--yw);">1억 원</div></div>
+      </div>
+      <div class="inf-row">
+        <span class="inf-label">10년 후</span>
+        <div class="inf-track"><div class="inf-fill" style="width:74%;background:#aacc00;">7,400만</div></div>
+      </div>
+      <div class="inf-row">
+        <span class="inf-label">20년 후</span>
+        <div class="inf-track"><div class="inf-fill" style="width:55%;background:#f1948a;">5,500만</div></div>
+      </div>
+    </div>
+    <div class="wb">💡 원금 보장의 달콤함 뒤에 숨겨진 '확정된 손실' — 인플레이션을 이길 자산을 반드시 포트폴리오에 담아야 합니다</div>
+  </div>
+</div>
+
+<!-- 탭1: 리스크 방어 -->
+<div class="pn" id="p1">
+  <div class="cd yw">
+    <div class="ct">⚡ 시퀀스 리스크 — 은퇴 초기 하락장의 치명성</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <div style="padding:12px;background:#2a1a1a;border:1px solid #5a2a2a;border-radius:8px;">
+        <div style="font-size:12px;font-weight:900;color:#f1948a;margin-bottom:4px;">🚨 수익률 시퀀스 리스크</div>
+        <div style="font-size:11px;color:#aaa;line-height:1.5;">인출 초기 하락장은 자산 고갈 속도를 가속화합니다. 같은 평균 수익률이라도 은퇴 초기 손실이 먼저 발생하면 회복이 훨씬 어렵습니다.</div>
+      </div>
+      <div style="padding:12px;background:#1a2a00;border:1px solid var(--yw);border-radius:8px;">
+        <div style="font-size:12px;font-weight:900;color:var(--yw);margin-bottom:4px;">🛡️ 현금 버퍼(Cash Buffer) 전략</div>
+        <div style="font-size:11px;color:#aaa;line-height:1.5;">최소 <strong style="color:var(--yw);">3년 치 생활비</strong>를 안전 자산으로 별도 분리 → 시장 폭락 시 자산을 팔지 않고 생활비 충당 가능</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <div style="flex:1;background:#000;border-radius:8px;padding:12px;text-align:center;border:1px solid #333;"><div style="font-size:10px;color:#888;margin-bottom:4px;">1년차</div><div style="font-size:14px;font-weight:900;color:var(--yw);">생활비 안전 자산</div></div>
+      <div style="flex:1;background:#000;border-radius:8px;padding:12px;text-align:center;border:1px solid #333;"><div style="font-size:10px;color:#888;margin-bottom:4px;">2년차</div><div style="font-size:14px;font-weight:900;color:var(--yw);">생활비 안전 자산</div></div>
+      <div style="flex:1;background:#000;border-radius:8px;padding:12px;text-align:center;border:1px solid #333;"><div style="font-size:10px;color:#888;margin-bottom:4px;">3년차</div><div style="font-size:14px;font-weight:900;color:var(--yw);">생활비 안전 자산</div></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">📐 4% 룰 — 30년을 버티는 황금 인출 비율</div>
+    <div style="background:#000;border-radius:9px;padding:16px;text-align:center;margin-bottom:12px;border:1px solid var(--yw);">
+      <div style="font-size:11px;color:#888;margin-bottom:5px;">윌리엄 벤젠의 4% 법칙</div>
+      <div style="font-size:48px;font-weight:900;color:var(--yw);">4%</div>
+      <div style="font-size:12px;color:#aaa;margin-top:4px;">은퇴 첫해 총 자산의 4% 인출<br>이후 매년 물가 상승률만큼 인출액 증액</div>
+    </div>
+    <div class="k3">
+      <div class="kn yw"><div class="kv">30년↑</div><div class="kl">자산 고갈 안 될 확률 검증 기간</div></div>
+      <div class="kn yw"><div class="kv">90%</div><div class="kl">30년 이상 자산 유지 확률</div></div>
+      <div class="kn yw"><div class="kv">167만원</div><div class="kl">5억 기준 월 인출 가능액</div></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">⚔️ 60/40 포트폴리오 — 덜 잃는 것이 은퇴 자산의 본질</div>
+    <div class="cmp2">
+      <div class="cmpbox bad"><div class="ct2">주식 100% (1970년대 위기)</div><div class="cv">-52%</div><div class="cd2">초인플레이션 시대<br>회복 불가 수준의 폭락</div></div>
+      <div class="cmpbox good"><div class="ct2">60/40 포트폴리오</div><div class="cv">-39%</div><div class="cd2">13%p 충격 완화<br>'덜 잃는 것'이 승리</div></div>
+    </div>
+    <div class="gb">✅ 은퇴 자산 관리의 성공은 얼마나 빨리 올라가느냐가 아닙니다. 하락장에서 얼마나 덜 잃느냐가 자산 수명을 결정합니다.</div>
+  </div>
+</div>
+
+<!-- 탭2: 4통장 전략 -->
+<div class="pn" id="p2">
+  <div class="cd yw">
+    <div class="ct">🪣 4통장(Bucket) 전략 — 목적과 시간에 따라 자산을 분리하라</div>
+    <div class="bucket-grid">
+      <div class="bucket b1">
+        <div class="b-pct">40%</div>
+        <div class="b-title">① 생활비 통장</div>
+        <div class="b-desc">안전한 국공채<br>현금흐름 확보</div>
+      </div>
+      <div class="bucket b2">
+        <div class="b-pct">35%</div>
+        <div class="b-title">② 배당·임대소득 통장</div>
+        <div class="b-desc">배당 상장지수펀드·리츠<br>'월세' 같은 소득 창출</div>
+      </div>
+      <div class="bucket b3">
+        <div class="b-pct">15%</div>
+        <div class="b-title">③ 미래 대비 통장</div>
+        <div class="b-desc">글로벌 성장주<br>10~20년 후의 수익</div>
+      </div>
+      <div class="bucket b4">
+        <div class="b-pct">10%</div>
+        <div class="b-title">④ 비상금 통장</div>
+        <div class="b-desc">종합자산관리계좌<br>갑작스러운 병원비 대비</div>
+      </div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">🔄 TDF → TIF 전환 전략</div>
+    <div class="cmp2">
+      <div style="background:#1a1a2a;border:1px solid #4444aa;border-radius:9px;padding:14px;">
+        <div style="font-size:11px;color:#aaaaff;margin-bottom:4px;">TDF (은퇴 전 적립기)</div>
+        <div style="font-size:14px;font-weight:900;color:#ccc;">목표 시점 펀드</div>
+        <div style="font-size:11px;color:#888;margin-top:5px;line-height:1.4;">은퇴 시점에 맞춰 위험 자산 비중 자동 축소. 자산 크기 증대에 집중.</div>
+      </div>
+      <div style="background:#1a2a00;border:1px solid var(--yw);border-radius:9px;padding:14px;">
+        <div style="font-size:11px;color:var(--yw);margin-bottom:4px;">TIF (은퇴 후 인출기)</div>
+        <div style="font-size:14px;font-weight:900;color:var(--yw);">목표 소득 펀드</div>
+        <div style="font-size:11px;color:#888;margin-top:5px;line-height:1.4;">안정적 현금흐름 창출 특화. 변동성 통제 및 마르지 않는 샘물 구축.</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;background:#000;border-radius:9px;padding:12px;text-align:center;border:1px solid var(--yw);">
+      <div style="font-size:11px;color:#888;margin-bottom:4px;">월 분배 상장지수펀드 시장 규모</div>
+      <div style="font-size:28px;font-weight:900;color:var(--yw);">31조 원</div>
+      <div style="font-size:11px;color:#aaa;margin-top:3px;">스스로 매달 꼬박꼬박 들어오는 제2의 월급 시스템 완성</div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">📦 2026 맞춤형 포트폴리오 3대 축</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="padding:12px 14px;background:#001a2a;border-radius:8px;border-left:4px solid #4a9edd;">
+        <div style="font-size:13px;font-weight:900;color:#4a9edd;margin-bottom:4px;">① 채권 (Bonds)</div>
+        <div style="font-size:11px;color:#aaa;line-height:1.5;">중단기물(2~5년) 중심 / 안정적 이자 수익 확보 / 금리 3% 초반 환경에서 최적</div>
+      </div>
+      <div style="padding:12px 14px;background:#1a2a00;border-radius:8px;border-left:4px solid var(--yw);">
+        <div style="font-size:13px;font-weight:900;color:var(--yw);margin-bottom:4px;">② 주식 (Stocks) — 바벨 전략</div>
+        <div style="font-size:11px;color:#aaa;line-height:1.5;">인공지능 수혜주 + 배당 가치주 / 성장과 안정을 동시에 잡는 바벨 전략</div>
+      </div>
+      <div style="padding:12px 14px;background:#2a1a00;border-radius:8px;border-left:4px solid #dd8a00;">
+        <div style="font-size:13px;font-weight:900;color:#dd8a00;margin-bottom:4px;">③ 대체 자산 (Alternatives) 15%</div>
+        <div style="font-size:11px;color:#aaa;line-height:1.5;">금 & 리츠 / 화폐 가치 하락 대비 인플레이션 방어</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 탭3: 계산기 -->
+<div class="pn" id="p3">
+  <div class="cd">
+    <div class="ct">🧮 4% 룰 인출 가능액 계산기</div>
+    <p style="font-size:12px;color:#888;margin-bottom:13px;line-height:1.6;">총 은퇴 자산을 입력하면 4% 룰 기준 연간·월간 인출 가능액을 계산합니다.</p>
+    <div class="cr"><span class="cl">총 은퇴 자산</span><input class="ci" id="a1" type="number" placeholder="50000" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">월 희망 생활비</span><input class="ci" id="a2" type="number" placeholder="250" min="0"><span class="cu">만 원</span></div>
+    <button class="cbtn" onclick="calcFour()">4% 룰 계산하기</button>
+    <div class="crs" id="rA">
+      <div class="rr"><span class="rl">총 은퇴 자산</span><span class="rv" id="rA1"></span></div>
+      <div class="rr"><span class="rl">4% 룰 연간 인출 가능액</span><span class="rv" id="rA2"></span></div>
+      <div class="rr"><span class="rl">월 인출 가능액</span><span class="rv" id="rA3" style="font-size:16px;"></span></div>
+      <div class="rdv"></div>
+      <div class="rr"><span class="rl">희망 생활비 충족 여부</span><span class="rv" id="rA4" style="font-size:14px;"></span></div>
+      <div class="vrd" id="vA"></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">🧮 현금 버퍼 필요 금액 계산기</div>
+    <p style="font-size:12px;color:#888;margin-bottom:13px;line-height:1.6;">월 생활비를 입력하면 시퀀스 리스크 방어를 위한 최소 현금 버퍼 규모를 계산합니다.</p>
+    <div class="cr"><span class="cl">월 생활비</span><input class="ci" id="b1" type="number" placeholder="250" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">버퍼 기간 설정</span>
+      <select class="ci" id="b2" style="background:#2a2a2a;color:#fff;">
+        <option value="12">1년 (최소)</option>
+        <option value="24">2년</option>
+        <option value="36" selected>3년 (권장)</option>
+        <option value="48">4년</option>
+        <option value="60">5년 (안정)</option>
+      </select>
+      <span class="cu"></span>
+    </div>
+    <button class="cbtn" onclick="calcBuffer()">현금 버퍼 계산하기</button>
+    <div class="crs" id="rB">
+      <div class="rr"><span class="rl">월 생활비</span><span class="rv" id="rB1"></span></div>
+      <div class="rr"><span class="rl">버퍼 기간</span><span class="rv" id="rB2"></span></div>
+      <div class="rdv"></div>
+      <div class="rr"><span class="rl" style="font-weight:700;color:#fff;">필요한 현금 버퍼</span><span class="rv" id="rBr" style="font-size:16px;"></span></div>
+      <div class="vrd" id="vB"></div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">🧮 인플레이션 자산 가치 계산기</div>
+    <p style="font-size:12px;color:#888;margin-bottom:13px;line-height:1.6;">현재 자산과 연 인플레이션율을 입력하면 미래 실질 가치를 계산합니다.</p>
+    <div class="cr"><span class="cl">현재 자산</span><input class="ci" id="c1" type="number" placeholder="10000" min="0"><span class="cu">만 원</span></div>
+    <div class="cr"><span class="cl">연 인플레이션율</span><input class="ci" id="c2" type="number" placeholder="3.0" step="0.1" min="0"><span class="cu">%</span></div>
+    <div class="cr"><span class="cl">기간</span><input class="ci" id="c3" type="number" placeholder="20" min="1"><span class="cu">년</span></div>
+    <button class="cbtn" onclick="calcInflation()">실질 가치 계산하기</button>
+    <div class="crs" id="rC">
+      <div class="rr"><span class="rl">현재 자산</span><span class="rv" id="rC1"></span></div>
+      <div class="rr"><span class="rl">연 인플레이션율</span><span class="rv" id="rC2"></span></div>
+      <div class="rr"><span class="rl">기간</span><span class="rv" id="rC3"></span></div>
+      <div class="rdv"></div>
+      <div class="rr"><span class="rl" style="font-weight:700;color:#fff;">미래 실질 가치</span><span class="rv" id="rCr" style="font-size:16px;"></span></div>
+      <div class="rr"><span class="rl">구매력 손실액</span><span class="rv" id="rCl" style="color:#f1948a;"></span></div>
+      <div class="vrd" id="vC"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 탭4: 포트폴리오 -->
+<div class="pn" id="p4">
+  <div class="cd">
+    <div class="ct">📊 시니어 주식 투자 핵심 지표</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+      <div style="padding:12px;background:#1a1a2a;border-radius:8px;border-left:4px solid #4a9edd;">
+        <div style="font-size:13px;font-weight:900;color:#4a9edd;margin-bottom:4px;">PBR (주가순자산비율) — 자산 가치 평가</div>
+        <div style="font-size:11px;color:#aaa;line-height:1.5;"><strong style="color:#4a9edd;">기준: PBR 1배 미만</strong> → 기업이 가진 재산보다 주가가 저평가. 하방 방어력 확보.</div>
+      </div>
+      <div style="padding:12px;background:#1a2a00;border-radius:8px;border-left:4px solid var(--yw);">
+        <div style="font-size:13px;font-weight:900;color:var(--yw);margin-bottom:4px;">ROE (자기자본이익률) — 자본 효율성 평가</div>
+        <div style="font-size:11px;color:#aaa;line-height:1.5;"><strong style="color:var(--yw);">기준: ROE 높고 개선 중</strong> → 배당 확대나 주가 상승을 이끌어낼 기초 체력이 튼튼하다는 증거.</div>
+      </div>
+      <div style="padding:12px;background:#2a2a00;border-radius:8px;border-left:4px solid #aacc00;">
+        <div style="font-size:13px;font-weight:900;color:#aacc00;margin-bottom:4px;">밸류업(Value-up) 공시 기업 주목</div>
+        <div style="font-size:11px;color:#aaa;line-height:1.5;">정부의 기업가치 제고 계획에 적극 동참하는 기업 — 주주 환원 의지가 강한 훌륭한 노후 투자 대안.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cd">
+    <div class="ct">🚫 투자하지 말아야 할 종목 — 안전 필터 3종</div>
+    <div class="filter-list">
+      <div class="fitem">
+        <span class="ficon">⚠️</span>
+        <div><div class="ftitle">재무적 경고 (Financial Red Flags)</div><div class="fdesc">연속된 영업 적자 발생 기업 / 눈덩이처럼 불어나는 누적 결손금 → 즉시 제외</div></div>
+      </div>
+      <div class="fitem">
+        <span class="ficon">🔴</span>
+        <div><div class="ftitle">회계적 치명상 (Audit Risks)</div><div class="fdesc">회계법인 감사 의견 '비적정' 또는 '의견 거절' → 상장 폐지의 전조 증상. 절대 투자 금지.</div></div>
+      </div>
+      <div class="fitem">
+        <span class="ficon">💀</span>
+        <div><div class="ftitle">지배구조의 균열 (Governance Issues)</div><div class="fdesc">사외이사 갑작스러운 중도 퇴임 / 잦은 최대주주 변경 → 경영 투명성 의심 필수.</div></div>
+      </div>
+    </div>
+    <div class="rb" style="margin-top:12px;">🚨 지인의 "무조건 오른다"는 추천만 믿고 투자하는 것은 노후 파산의 지름길입니다.</div>
+  </div>
+  <div class="cd">
+    <div class="ct">🤖 스마트 도구 활용</div>
+    <div class="cmp2">
+      <div style="background:#1a1a2a;border:1px solid #4444aa;border-radius:9px;padding:14px;">
+        <div style="font-size:12px;font-weight:900;color:#aaaaff;margin-bottom:6px;">🤖 로보어드바이저</div>
+        <div style="font-size:11px;color:#888;line-height:1.5;">직접 관리가 어렵다면 인공지능 알고리즘 활용. 시장 상황에 맞춘 자동 자산 배분 및 주기적 리밸런싱.</div>
+      </div>
+      <div style="background:#1a2a00;border:1px solid var(--yw);border-radius:9px;padding:14px;">
+        <div style="font-size:12px;font-weight:900;color:var(--yw);margin-bottom:6px;">📊 통합연금포털</div>
+        <div style="font-size:11px;color:#888;line-height:1.5;">국민연금·퇴직연금·개인연금을 하나의 대시보드에서 통합 확인. 나의 모든 미래 현금흐름 한눈에 파악.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 탭5: 실천 체크 -->
+<div class="pn" id="p5">
+  <div class="cd">
+    <div class="ct">📋 오늘 바로 실천할 노후 자산 점검 3단계</div>
+    <div class="al" id="al">
+      <div class="ai" onclick="ta(this)"><div class="ac"></div><div class="at"><strong>① 필수 생활비 계산</strong><br>매달 숨만 쉬어도 나가는 최소 생존 비용을 파악하고, 국민연금+현금흐름으로 커버 가능한지 대조하기</div></div>
+      <div class="ai" onclick="ta(this)"><div class="ac"></div><div class="at"><strong>② 물가 방어 자산 비중 점검</strong><br>현재 포트폴리오에 주식이나 배당 상장지수펀드가 몇 %인지 확인. 10% 미만이라면 자산 수명이 위험</div></div>
+      <div class="ai" onclick="ta(this)"><div class="ac"></div><div class="at"><strong>③ 현금 버퍼(Cash Buffer) 확보</strong><br>시장 폭락 시 인출을 멈추고 버틸 수 있는 최소 3년 치 생활비가 종합자산관리계좌나 예금에 별도 분리되어 있는지 확인</div></div>
+    </div>
+    <div class="sc" id="as"><div class="sn" id="an">0/3</div><div class="sl" id="am">오늘 밤 연금 앱을 켜고 확인해 보세요!</div></div>
+  </div>
+  <div class="cd">
+    <div class="ct">✅ 내 인출 전략 자가 점검 (8문항)</div>
+    <div class="ck" id="ck">
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">내 포트폴리오에서 물가 상승을 이겨낼 자산(주식·배당 상장지수펀드·금)이 10% 이상을 차지한다.</div><span class="pr pr-r">핵심</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">시장이 폭락해도 3년간 생활비를 걱정 없이 쓸 수 있는 현금 버퍼가 별도로 마련되어 있다.</div><span class="pr pr-r">긴급</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">매년 인출할 금액이 총 자산의 4% 이내로 설계되어 있다.</div><span class="pr pr-r">핵심</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">자산을 4통장(생활비·배당·성장·비상금)으로 목적에 따라 분리하여 운영하고 있다.</div><span class="pr pr-o">중요</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">투자 종목에 대해 DART를 통해 재무제표와 배당 정책을 직접 확인한 적이 있다.</div><span class="pr pr-o">중요</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">투자 종목의 PBR 1배 미만 여부와 ROE 추이를 확인하고 있다.</div><span class="pr pr-o">중요</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">TDF에서 TIF(월 분배 상장지수펀드 등)로 전환을 검토하고 있다.</div><span class="pr pr-y">확인</span></div>
+      <div class="ci2" onclick="tc(this)"><div class="cb2"></div><div class="cx">통합연금포털에서 국민연금·퇴직연금·개인연금의 예상 수령액을 한 번이라도 확인해 보았다.</div><span class="pr pr-y">확인</span></div>
+    </div>
+    <div class="sc" id="cs"><div class="sn" id="cn">0</div><div class="sl" id="cl">/ 8문항 완료</div></div>
+  </div>
+  <a class="ba" href="https://blog.naver.com/nohu_nachimban" target="_blank">📝 더 자세한 인출 전략은 노후나침반 블로그에서 →</a>
+</div>
+
+<script>
+function go(i){document.querySelectorAll('.tab').forEach((t,n)=>t.classList.toggle('on',n===i));document.querySelectorAll('.pn').forEach((p,n)=>p.classList.toggle('on',n===i));}
+
+function calcFour(){
+  const a=parseFloat(document.getElementById('a1').value)||0;
+  const m=parseFloat(document.getElementById('a2').value)||0;
+  if(!a){alert('총 은퇴 자산을 입력해 주세요.');return;}
+  const ann=a*0.04;
+  const mon=ann/12;
+  const gap=mon-m;
+  document.getElementById('rA1').textContent=a.toLocaleString()+'만 원';
+  document.getElementById('rA2').textContent=ann.toFixed(0)+'만 원/년';
+  document.getElementById('rA3').textContent=mon.toFixed(0)+'만 원/월';
+  document.getElementById('rA4').textContent=gap>=0?'✅ 충족 ('+gap.toFixed(0)+'만 원 여유)':'❌ 부족 ('+Math.abs(gap).toFixed(0)+'만 원 모자람)';
+  const v=document.getElementById('vA');
+  if(gap>=0){v.className='vrd vs';v.innerHTML='✅ 4% 룰 기준 월 생활비를 충당할 수 있습니다!';}
+  else{v.className='vrd vd';v.innerHTML='⚠️ 월 '+Math.abs(gap).toFixed(0)+'만 원이 부족합니다. 자산 규모를 늘리거나 생활비를 조정하세요.';}
+  document.getElementById('rA').classList.add('on');
+}
+
+function calcBuffer(){
+  const m=parseFloat(document.getElementById('b1').value)||0;
+  const mo=parseInt(document.getElementById('b2').value)||36;
+  if(!m){alert('월 생활비를 입력해 주세요.');return;}
+  const need=m*mo;
+  const yrs=mo/12;
+  document.getElementById('rB1').textContent=m+'만 원/월';
+  document.getElementById('rB2').textContent=yrs+'년 ('+mo+'개월)';
+  document.getElementById('rBr').textContent=need.toLocaleString()+'만 원';
+  const v=document.getElementById('vB');
+  v.className='vrd vw';
+  v.innerHTML='📌 현금 버퍼 '+need.toLocaleString()+'만 원을 국공채·예금·종합자산관리계좌에 별도 분리해 두세요. 시장 폭락 시 자산 매도 없이 '+yrs+'년을 버틸 수 있습니다.';
+  document.getElementById('rB').classList.add('on');
+}
+
+function calcInflation(){
+  const a=parseFloat(document.getElementById('c1').value)||0;
+  const r=parseFloat(document.getElementById('c2').value)||3;
+  const y=parseFloat(document.getElementById('c3').value)||20;
+  if(!a){alert('현재 자산을 입력해 주세요.');return;}
+  const future=a/Math.pow(1+r/100,y);
+  const loss=a-future;
+  const lossPct=((loss/a)*100).toFixed(1);
+  document.getElementById('rC1').textContent=a.toLocaleString()+'만 원';
+  document.getElementById('rC2').textContent=r+'%';
+  document.getElementById('rC3').textContent=y+'년 후';
+  document.getElementById('rCr').textContent=future.toFixed(0)+'만 원';
+  document.getElementById('rCl').textContent='-'+loss.toFixed(0)+'만 원 (-'+lossPct+'%)';
+  const v=document.getElementById('vC');
+  v.className='vrd vd';
+  v.innerHTML='📉 지금의 <strong>'+a.toLocaleString()+'만 원</strong>은 '+y+'년 후 <strong>'+future.toFixed(0)+'만 원</strong>의 구매력밖에 없습니다. 인플레이션을 이길 자산이 반드시 필요합니다.';
+  document.getElementById('rC').classList.add('on');
+}
+
+function ta(el){el.classList.toggle('on');el.querySelector('.ac').textContent=el.classList.contains('on')?'✓':'';const d=document.querySelectorAll('#al .ai.on').length;document.getElementById('as').style.display='block';document.getElementById('an').textContent=d+'/3';const m=['오늘 밤 연금 앱을 켜고 확인해 보세요!','첫 발을 내디뎠습니다!','2단계 완료! 마지막 하나!','🎉 3단계 점검 완료! 자산의 수명이 늘어납니다!'];document.getElementById('am').textContent=m[d];}
+function tc(el){el.classList.toggle('on');el.querySelector('.cb2').textContent=el.classList.contains('on')?'✓':'';const d=document.querySelectorAll('#ck .ci2.on').length;const s=document.getElementById('cs');s.style.display=d>0?'block':'none';document.getElementById('cn').textContent=d;const m=['','/ 8','/ 8','/ 8 — 절반 가까이!','/ 8 — 절반 완료!','/ 8','/ 8 — 거의 다!','/ 8 — 완성 직전!','/ 8 — 완벽한 인출 전략 준비! 🎉'];document.getElementById('cl').textContent=m[d]||'/ 8문항 완료';}
+</script>
+</body>
+</html>
